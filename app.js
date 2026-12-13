@@ -28,7 +28,7 @@ function currentPity(){const n=state.pity[selected.key];return Number.isInteger(
 function modal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;if(!$('#modal').open)$('#modal').showModal()}
 function switchPool(p){if(active)return;selected=p;state.pool=p.key;$('#app').dataset.theme=p.key;$('#art').style.backgroundImage=`url('${p.art}')`;$('#art').style.backgroundPosition='50% 50%';$('#artBackdrop').style.backgroundImage=`url('${p.art}')`;renderTags(p);$('#art').style.animation='none';void $('#art').offsetWidth;$('#art').style.animation='';$('#category').textContent=p.tag;$('#poolName').textContent=p.title;const castR=(p.cast[0]||{}).rarity||5;$('#featuredType').textContent=p.key==='standard'?'常驻阵容':'限定五星阵容';$('#featuredNames').textContent=p.cast.map(x=>x.name).join(' · ');$('#featuredStars').textContent='★'.repeat(castR)+(castR===5?'   UP':'');$$('.pool-card').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.key===p.key)));const ambient=$('#ambient');ambient.replaceChildren();for(let i=0;i<32;i++){let e=document.createElement('i');e.style.cssText=`--x:${20+Math.random()*80}%;--y:${Math.random()*100}%;--s:${p.key==='winter'?8+Math.random()*13:1+Math.random()*4}px;--d:${4+Math.random()*8}s;--delay:${-Math.random()*10}s`;if(p.key==='winter')e.textContent='❄';ambient.append(e)}save()}
 pools.forEach(p=>{const b=document.createElement('button');b.className='pool-card';b.dataset.key=p.key;b.style.backgroundImage=`url('${p.art}')`;b.setAttribute('aria-selected','false');b.innerHTML=`<span class="tag">${p.label||'角色活动'}</span><strong>${p.title}</strong>`;b.onclick=()=>switchPool(p);$('#poolList').append(b)});
-function draw(count){let arr=[],pity=currentPity();const p5=count===10?.06:.015;for(let i=0;i<count;i++){let roll=Math.random(),r=pity>=89||roll<p5?5:roll<p5+.135?4:3;if(count===10&&i===9&&r===3&&!arr.some(x=>x.rarity>=4))r=4;pity=r===5?0:pity+1;arr.push({...pick(r===5?selected.cast:r===4?selected.four:low),pool:selected.key})}state.pity[selected.key]=pity;state.history=[...arr.map(c=>({name:c.name,rarity:c.rarity,pool:c.pool,time:new Date().toISOString()})).reverse(),...state.history].slice(0,300);save();return arr}
+function draw(count){let arr=[],pity=currentPity();const p5=count===10?.08:.015;for(let i=0;i<count;i++){let roll=Math.random(),r=pity>=89||roll<p5?5:roll<p5+.135?4:3;if(count===10&&i===9&&r===3&&!arr.some(x=>x.rarity>=4))r=4;pity=r===5?0:pity+1;arr.push({...pick(r===5?selected.cast:r===4?selected.four:low),pool:selected.key})}state.pity[selected.key]=pity;state.history=[...arr.map(c=>({name:c.name,rarity:c.rarity,pool:c.pool,time:new Date().toISOString()})).reverse(),...state.history].slice(0,300);save();return arr}
 function help(){modal('唤取说明','<p>选择左侧卡池，再点击右下角唤取按钮，即可免费体验不同主题的抽卡演出。</p><p>好戏开场、冬日奇迹、山海经使用你提供的三张纪念海报。武器和常驻为界面示例。角色旁的独立五星铭牌可点击查看角色详情。五星演出预览不计入历史或保底。</p><p>本网页为非官方概念原型，不涉及充值、真实货币或奖品。</p>')}
 function rules(){
   modal('唤取规则',`
@@ -42,7 +42,7 @@ function rules(){
       </div>
       <h3>十连祝福</h3>
       <dl>
-        <dt>星光加成</dt><dd>十连唤取中五星概率提升至 <strong>6%</strong>：双金约 <strong>10%</strong>，三金及以上约 <strong>2%</strong>。</dd>
+        <dt>星光加成</dt><dd>十连唤取中五星概率提升至 <strong>8%</strong>：双金约 <strong>15%</strong>，三金及以上约 <strong>4%</strong>。</dd>
       </dl>
       <h3>保底机制</h3>
       <dl>
