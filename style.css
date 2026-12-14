@@ -281,7 +281,7 @@ dialog:has(.share-panel),.touch-stage #modal:has(.share-panel){width:1080px;max-
 .share-panel{user-select:text;-webkit-user-select:text}.share-panel img{-webkit-touch-callout:default}
 .share-buttons{justify-content:flex-end;flex-wrap:wrap;padding:4px 2px}
 .share-buttons a{text-decoration:none}
-.share-buttons .plain-btn,#shareResult{font-size:16px}
+.share-buttons .plain-btn{font-size:16px}
 .share-buttons button:disabled{opacity:.45}
 #shareStatus{font-size:16px;color:#d4d6dd;margin:10px 0}
 .share-buttons .plain-btn::after{display:none}
