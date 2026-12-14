@@ -1,7 +1,23 @@
 (()=>{'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],pick=a=>a[Math.floor(Math.random()*a.length)];
 const names=['贝拉','嘉然','乃琳'];let stageScale=1;
-function fitStage(){stageScale=Math.min(innerWidth/1920,innerHeight/1080);$('#app').style.setProperty('--stage-scale',stageScale)}
-fitStage();addEventListener('resize',fitStage);
+const touchScreen=matchMedia('(any-pointer:coarse)');
+function fitStage(){
+  const app=$('#app'), box=document.body.getBoundingClientRect();
+  const mobile=touchScreen.matches || navigator.maxTouchPoints>0;
+  const sideways=mobile && box.height>box.width;
+  const w=sideways?box.height:box.width, h=sideways?box.width:box.height;
+  stageScale=Math.min(w/1920,h/1080);
+  app.classList.toggle('touch-stage',mobile);
+  app.style.setProperty('--rotation',sideways?'90deg':'0deg');
+  app.style.setProperty('--stage-scale',stageScale);
+  // Native dialogs live in the top layer, outside the transformed stage.
+  app.style.setProperty('--center-x',(box.left+box.width/2)+'px');
+  app.style.setProperty('--center-y',(box.top+box.height/2)+'px');
+}
+fitStage();
+new ResizeObserver(fitStage).observe(document.body);
+addEventListener('resize',fitStage);
+touchScreen.addEventListener?.('change',fitStage);
 const positions={circus:{size:[2048,1152],points:[[.30,.5692],[.84,.5992],[.56,.4992]]},winter:{size:[2048,1088],points:[[.28,.5368],[.48,.6168],[.68,.4768]]},myth:{size:[2048,1152],points:[[.35,.5192],[.50,.5992],[.65,.4692]]},weapon:{size:[4096,2304],points:[[.27,.4892],[.735,.4742],[.435,.4842]]},standard:{size:[4096,2304],points:[[.08,.5892],[.26,.6692],[.465,.3692],[.83,.715],[.59,.3992],[.875,.4392]]}};
 const emblems=['bella','diana','eileen'];
 function layoutTags(){const cfg=positions[selected.key];if(!cfg)return;const art=$('#art'),box={left:art.offsetLeft,top:art.offsetTop,width:art.offsetWidth,height:art.offsetHeight},base={left:0,top:0},[w,h]=cfg.size,scale=Math.min(box.width/w,box.height/h),iw=w*scale,ih=h*scale;art.style.setProperty('--art-pad-y',`${(box.height-ih)/2}px`);const tags=$$('.character-tag');tags.forEach((el,i)=>{const [x,y]=cfg.points[i];el.style.left=`${box.left-base.left+(box.width-iw)/2+x*iw}px`;el.style.top=`${box.top-base.top+(box.height-ih)/2+y*ih}px`;});}

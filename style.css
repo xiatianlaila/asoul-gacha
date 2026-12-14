@@ -252,3 +252,25 @@ dialog:has(.archive-tools,.pool-rules,.character-detail) .close{right:28px;top:2
 .profile-rank span{font-size:25px;letter-spacing:5px}
 .profile-data dt{--tone:#bfc8db}
 .profile-data dd{color:#f7f4ee}
+
+/* Keep the entire 1920 x 1080 stage inside the usable viewport. */
+html{overflow:hidden;background:#05070c}
+body{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.touch-stage{transform:rotate(var(--rotation)) scale(var(--stage-scale));-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.touch-stage button{touch-action:manipulation}
+.touch-stage .rail{pointer-events:none}
+.touch-stage .pool-card{pointer-events:auto}
+.touch-stage .utility button,.touch-stage .preview,.touch-stage .plain-btn,.touch-stage #resourceInfo{position:relative}
+.touch-stage :is(.utility button,.preview,.plain-btn,#resourceInfo,.close,.skip)::after{
+  content:"";position:absolute;inset:-22px -12px
+}
+.touch-stage .pull{position:relative}
+.touch-stage .actions{isolation:isolate}
+.touch-stage .character-tag{touch-action:manipulation}
+.touch-stage #modal{
+  position:fixed;inset:var(--center-y) auto auto var(--center-x);margin:0;
+  zoom:1;max-width:none;max-height:none;width:500px;
+  transform:translate(-50%,-50%) rotate(var(--rotation)) scale(var(--stage-scale))
+}
+.touch-stage #modal:has(.archive-tools,.pool-rules,.character-detail){width:900px}
+.touch-stage .archive-list{overscroll-behavior:contain}
